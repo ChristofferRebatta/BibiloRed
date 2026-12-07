@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblio Red — Diseño Web y Móvil</title>
+  <style>
+    /* =========================================
+       REGLA 60-30-10
+       60% Dominante: Blanco humo (#F5F5F5)
+       30% Secundario: Beige (#E8DCC8 / #DFCBB0)
+       10% Acento: Negro (#111111)
+       ========================================= */
+    :root {
+      --blanco-humo: #F5F5F5;
+      --blanco-puro: #FFFFFF;
+      --beige: #E8DCC8;
+      --beige-oscuro: #D8C4A8;
+      --beige-suave: #F1E9DC;
+      --negro: #111111;
+      --gris-texto: #444444;
+      --borde: #CBB89D;
+      --verde: #2E7D32;
+      --rojo: #C62828;
+      --radio: 10px;
+      --sombra: 0 2px 8px rgba(17, 17, 17, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--blanco-humo);
+      color: var(--negro);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Selector de Segmentos (Barra de demostración) */
+    .segment-switcher {
+      background-color: var(--negro);
+      color: var(--blanco-humo);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .segment-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .segment-btn {
+      background: transparent;
+      color: var(--blanco-humo);
+      border: 1px solid var(--beige);
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .segment-btn.active,
+    .segment-btn:hover {
+      background-color: var(--beige);
+      color: var(--negro);
+    }
+
+    /* Header y Menú Superior (30% Beige + 10% Negro) */
+    header {
+      background-color: var(--beige);
+      border-bottom: 2px solid var(--negro);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--sombra);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--negro);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links button {
+      background-color: var(--beige-suave);
+      color: var(--negro);
+      border: 1.5px solid var(--negro);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-links button:hover {
+      background-color: var(--negro);
+      color: var(--blanco-humo);
+    }
+
+    .hamburger {
+      display: none;
+      background: var(--beige-suave);
+      border: 2px solid var(--negro);
+      color: var(--negro);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Contenedor Principal */
+    main {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen-title {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      background-color: var(--beige);
+      border: 1px solid var(--negro);
+      color: var(--negro);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Grid de 2 Columnas (Izquierda / Derecha) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Tarjetas / Paneles */
+    .card {
+      background-color: var(--blanco-puro);
+      border: 1.5px solid var(--negro);
+      border-radius: var(--radio);
+      padding: 18px;
+      box-shadow: var(--sombra);
+    }
+
+    .card-header {
+      background-color: var(--beige);
+      margin: -18px -18px 16px -18px;
+      padding: 12px 18px;
+      border-bottom: 1.5px solid var(--negro);
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Controles de búsqueda y filtros */
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--negro);
+      border-radius: 8px;
+      background-color: var(--blanco-humo);
+      color: var(--negro);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      background-color: var(--beige);
+      color: var(--negro);
+      border: 1.5px solid var(--negro);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.88rem;
+    }
+
+    .btn:hover {
+      background-color: var(--beige-oscuro);
+    }
+
+    .btn-dark {
+      background-color: var(--negro);
+      color: var(--blanco-humo);
+    }
+
+    .btn-dark:hover {
+      background-color: #333333;
+    }
+
+    /* Lista de Libros (Portada izquierda + Descripción al costado derecho) */
+    .book-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .book-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px;
+      background-color: var(--blanco-humo);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      align-items: flex-start;
+    }
+
+    .book-cover {
+      width: 72px;
+      height: 100px;
+      flex-shrink: 0;
+      background-color: var(--beige);
+      border: 1.5px solid var(--negro);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-weight: 800;
+      font-size: 0.72rem;
+    }
+
+    .book-info {
+      flex: 1;
+    }
+
+    .book-info h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .book-meta {
+      font-size: 0.8rem;
+      color: var(--gris-texto);
+      margin-bottom: 6px;
+    }
+
+    .book-desc {
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    /* Mapa Ficticio Interactivo */
+    .fake-map {
+      position: relative;
+      height: 210px;
+      background:
+        linear-gradient(90deg, transparent 48%, #ddd 48%, #ddd 52%, transparent 52%),
+        linear-gradient(0deg, transparent 46%, #ddd 46%, #ddd 54%, transparent 54%),
+        var(--beige-suave);
+      border: 1.5px solid var(--negro);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .map-pin {
+      position: absolute;
+      background-color: var(--negro);
+      color: var(--blanco-humo);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--beige);
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s;
+    }
+
+    .map-pin:hover,
+    .map-pin.selected {
+      background-color: var(--beige);
+      color: var(--negro);
+      border-color: var(--negro);
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .map-info-box {
+      background-color: var(--blanco-humo);
+      border: 1px solid var(--negro);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.88rem;
+    }
+
+    /* Historial y Progreso (Transporte Público) */
+    .history-item {
+      background-color: var(--blanco-humo);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background-color: var(--beige);
+      border: 1px solid var(--negro);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--negro);
+    }
+
+    /* Dispositivos Vinculados */
+    .device-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      background-color: var(--blanco-humo);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Mapa de Espacios de Biblioteca (Segmento 3) */
+    .space-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+      padding: 14px;
+      background-color: var(--beige-suave);
+      border: 1.5px solid var(--negro);
+      border-radius: 8px;
+    }
+
+    .space-box {
+      padding: 12px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--negro);
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .space-free {
+      background-color: #E8F5E9;
+      color: var(--verde);
+      border-color: var(--verde);
+    }
+
+    .space-busy {
+      background-color: #FFEBEE;
+      color: var(--rojo);
+      border-color: var(--rojo);
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    /* Prueba de Consulta (Ticket) */
+    .ticket-box {
+      background-color: var(--beige-suave);
+      border: 2px dashed var(--negro);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    /* Recomendaciones y Comentarios (Parte Inferior) */
+    .bottom-section {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 22px;
+    }
+
+    .comment-item {
+      background-color: var(--blanco-humo);
+      border-left: 4px solid var(--negro);
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Notificación Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--negro);
+      color: var(--blanco-humo);
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 2px solid var(--beige);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      z-index: 999;
+    }
+
+    /* =========================================
+       DISEÑO RESPONSIVO (MÓVIL)
+       ========================================= */
+    @media (max-width: 900px) {
+      .grid-2,
+      .bottom-section {
+        grid-template-columns: 1fr;
+      }
+
+      .filters-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--beige);
+        border-bottom: 2px solid var(--negro);
+        flex-direction: column;
+        padding: 12px 20px;
+        align-items: stretch;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .filters-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .book-item {
+        flex-direction: column;
+      }
+
+      .book-cover {
+        width: 100%;
+        height: 54px;
+        flex-direction: row;
+        gap: 8px;
+      }
+
+      .space-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA PARA CAMBIAR ENTRE LOS 3 SEGMENTOS OBJETIVO -->
+  <div class="segment-switcher">
+    <span><strong>Vista de Segmento Objetivo:</strong></span>
+    <div class="segment-buttons">
+      <button class="segment-btn active" onclick="switchSegment('uni', this)">1. Estudiantes Universitarios</button>
+      <button class="segment-btn" onclick="switchSegment('transporte', this)">2. Transporte Público</button>
+      <button class="segment-btn" onclick="switchSegment('biblioteca', this)">3. Visitantes de Biblioteca</button>
+    </div>
+  </div>
+
+  <!-- HEADER DINÁMICO (LOGO + MENÚ SUPERIOR SEGÚN SEGMENTO) -->
+  <header>
+    <div class="nav-container">
+      <!-- LOGO DE BIBLIO RED (SVG) -->
+      <a href="#" class="logo" onclick="return false;">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-label="Logo Biblio Red">
+          <rect width="40" height="40" rx="10" fill="#111111"/>
+          <path d="M9 12C9 10.9 9.9 10 11 10H19V29H11C9.9 29 9 28.1 9 27V12Z" fill="#F5F5F5"/>
+          <path d="M21 10H29C30.1 10 31 10.9 31 12V27C31 28.1 30.1 29 29 29H21V10Z" fill="#E8DCC8"/>
+          <circle cx="14" cy="17" r="2" fill="#111111"/>
+          <circle cx="26" cy="17" r="2" fill="#111111"/>
+          <circle cx="20" cy="24" r="2.2" fill="#111111"/>
+          <line x1="14" y1="17" x2="26" y2="17" stroke="#111111" stroke-width="1.5"/>
+          <line x1="14" y1="17" x2="20" y2="24" stroke="#111111" stroke-width="1.5"/>
+          <line x1="26" y1="17" x2="20" y2="24" stroke="#111111" stroke-width="1.5"/>
+        </svg>
+        <span>Biblio Red</span>
+      </a>
+
+      <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Abrir menú">☰</button>
+
+      <!-- Menú dinámico que cambia según el segmento activo -->
+      <ul class="nav-links" id="dynamicNav"></ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         PANTALLA 1: ESTUDIANTES UNIVERSITARIOS
+         ========================================================= -->
+    <section id="screen-uni" class="screen active">
+      <div class="screen-title">
+        <h2>Portal para Estudiantes Universitarios</h2>
+        <span class="badge">Segmento 1 · Enfoque Académico</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- PARTE INFERIOR IZQUIERDA: CATÁLOGO CON BUSCADOR Y FILTROS -->
+        <div class="card">
+          <div class="card-header">
+            <span>📚 Catálogo Académico</span>
+            <small id="uni-count">4 libros</small>
+          </div>
+
+          <div class="filters-bar">
+            <input type="text" id="uni-search" placeholder="Buscar libro o autor..." oninput="renderBooks('uni')" />
+            <select id="uni-genre" onchange="renderBooks('uni')">
+              <option value="">Género (Todos)</option>
+              <option value="Ingeniería">Ingeniería</option>
+              <option value="Ciencias">Ciencias</option>
+              <option value="Humanidades">Humanidades</option>
+              <option value="Literatura">Literatura</option>
+            </select>
+            <select id="uni-age" onchange="renderBooks('uni')">
+              <option value="">Edad (Todas)</option>
+              <option value="+16">+16 años</option>
+              <option value="+18">+18 años</option>
+            </select>
+            <select id="uni-year" onchange="renderBooks('uni')">
+              <option value="">Año (Todos)</option>
+              <option value="2024">2024</option>
+              <option value="2022">2022</option>
+              <option value="2020">2020</option>
+            </select>
+          </div>
+
+          <div class="book-list" id="uni-books"></div>
+        </div>
+
+        <!-- PARTE DERECHA: CONSULTAR SEDE (MAPA) + CONSULTAR DISPONIBILIDAD -->
+        <div class="column-stack">
+          <div class="card">
+            <div class="card-header">
+              <span>📍 Consultar Sede</span>
+              <small>Mapa de Sedes</small>
+            </div>
+            <div class="fake-map">
+              <button class="map-pin selected" style="top: 30%; left: 28%;" onclick="selectSede('Sede Central', 'Av. Universitaria 450 · 320 libros disponibles · Abierto hasta 22:00', this)">Sede Central</button>
+              <button class="map-pin" style="top: 68%; left: 68%;" onclick="selectSede('Sede Norte', 'Campus Ingeniería · 190 libros disponibles · Abierto hasta 20:00', this)">Sede Norte</button>
+              <button class="map-pin" style="top: 26%; left: 74%;" onclick="selectSede('Sede Sur', 'Facultad de Ciencias · 145 libros disponibles · Abierto hasta 21:00', this)">Sede Sur</button>
+            </div>
+            <div class="map-info-box" id="sede-info">
+              <strong>Sede Central:</strong> Av. Universitaria 450 · 320 libros disponibles · Abierto hasta 22:00
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span>✅ Consultar Disponibilidad</span>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 10px;">Verifica si una edición está disponible para préstamo hoy:</p>
+            <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+              <input type="text" id="uni-disp-input" placeholder="Ej: Cálculo, Algoritmos..." />
+              <button class="btn btn-dark" onclick="checkUniAvailability()">Verificar</button>
+            </div>
+            <div class="map-info-box" id="uni-disp-result">
+              Ingresa el título de un libro para consultar ejemplares por sede.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTE INFERIOR: RECOMENDACIONES Y COMENTARIOS -->
+      <div class="bottom-section">
+        <div class="card">
+          <div class="card-header"><span>⭐ Recomendaciones para tu carrera</span></div>
+          <ul style="padding-left: 18px; font-size: 0.9rem;">
+            <li style="margin-bottom: 8px;"><strong>Metodología de la Investigación (7.ª ed.)</strong> — Ideal para tesis y trabajos finales.</li>
+            <li style="margin-bottom: 8px;"><strong>Álgebra Lineal Aplicada</strong> — Incluye ejercicios resueltos y guías de examen.</li>
+            <li><strong>Redacción Académica Moderna</strong> — Normas APA y citas actualizadas.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span>💬 Comentarios de Estudiantes</span></div>
+          <div id="uni-comments">
+            <div class="comment-item"><strong>Camila R.:</strong> La edición 2024 de Algoritmos está disponible en Sede Central, súper rápido el préstamo.</div>
+            <div class="comment-item"><strong>Mateo L.:</strong> Me sirvió mucho ver los horarios antes de ir a recoger mi libro.</div>
+          </div>
+          <div class="comment-form">
+            <input type="text" id="uni-comment-input" placeholder="Escribe un comentario..." />
+            <button class="btn" onclick="addComment('uni')">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: PERSONAS QUE USAN EL TRANSPORTE PÚBLICO
+         ========================================================= -->
+    <section id="screen-transporte" class="screen">
+      <div class="screen-title">
+        <h2>Lectura en Movimiento</h2>
+        <span class="badge">Segmento 2 · Transporte Público</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- PARTE INFERIOR IZQUIERDA: CATÁLOGO CON BUSCADOR Y FILTROS -->
+        <div class="card">
+          <div class="card-header">
+            <span>🚌 Catálogo Rápido (Lectura Offline)</span>
+            <small id="trans-count">4 libros</small>
+          </div>
+
+          <div class="filters-bar">
+            <input type="text" id="trans-search" placeholder="Buscar libro o relato..." oninput="renderBooks('trans')" />
+            <select id="trans-genre" onchange="renderBooks('trans')">
+              <option value="">Género (Todos)</option>
+              <option value="Novela">Novela</option>
+              <option value="Cuentos">Cuentos</option>
+              <option value="Desarrollo">Desarrollo</option>
+              <option value="Misterio">Misterio</option>
+            </select>
+            <select id="trans-age" onchange="renderBooks('trans')">
+              <option value="">Edad (Todas)</option>
+              <option value="+12">+12 años</option>
+              <option value="+16">+16 años</option>
+            </select>
+            <select id="trans-year" onchange="renderBooks('trans')">
+              <option value="">Año (Todos)</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2021">2021</option>
+            </select>
+          </div>
+
+          <div class="book-list" id="trans-books"></div>
+        </div>
+
+        <!-- PARTE DERECHA: HISTORIAL DE LIBROS LEÍDOS + DISPOSITIVOS VINCULADOS -->
+        <div class="column-stack">
+          <div class="card">
+            <div class="card-header">
+              <span>⏱️ Historial de Libros Leídos</span>
+              <small>Retoma donde quedaste</small>
+            </div>
+
+            <div class="history-item">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>Crónicas del Metro</strong>
+                <small>68% leído</small>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 68%;"></div></div>
+              <button class="btn btn-dark" onclick="showToast('Retomando Crónicas del Metro en la página 114...')">Continuar leyendo</button>
+            </div>
+
+            <div class="history-item">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>Hábitos en 15 Minutos</strong>
+                <small>35% leído</small>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 35%;"></div></div>
+              <button class="btn btn-dark" onclick="showToast('Retomando Hábitos en 15 Minutos en la página 42...')">Continuar leyendo</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span>📱 Dispositivos Vinculados</span>
+            </div>
+            <div class="device-item">
+              <div><strong>Smartphone Android</strong><br><small>Sincronizado hace 2 min</small></div>
+              <button class="btn" onclick="showToast('Sincronización completada en Smartphone Android')">Sincronizar</button>
+            </div>
+            <div class="device-item">
+              <div><strong>Tablet Personal</strong><br><small>Última conexión: ayer</small></div>
+              <button class="btn" onclick="showToast('Sincronización completada en Tablet Personal')">Sincronizar</button>
+            </div>
+            <div class="device-item">
+              <div><strong>Lector E-Ink</strong><br><small>Modo offline activo</small></div>
+              <button class="btn" onclick="showToast('Lector E-Ink listo para viaje sin internet')">Ver estado</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTE INFERIOR: RECOMENDACIONES Y COMENTARIOS -->
+      <div class="bottom-section">
+        <div class="card">
+          <div class="card-header"><span>⭐ Recomendaciones para trayectos cortos</span></div>
+          <ul style="padding-left: 18px; font-size: 0.9rem;">
+            <li style="margin-bottom: 8px;"><strong>Relatos de 10 minutos</strong> — Capítulos breves ideales para viajes en bus o tren.</li>
+            <li style="margin-bottom: 8px;"><strong>El Enigma del Vagón 4</strong> — Misterio ligero con descarga sin internet.</li>
+            <li><strong>Productividad Diaria</strong> — Lectura ágil con resúmenes al final de cada capítulo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span>💬 Comentarios de Viajeros</span></div>
+          <div id="trans-comments">
+            <div class="comment-item"><strong>Luis G.:</strong> Si se me cierra la app al bajar del bus, el historial guarda exacto la página.</div>
+            <div class="comment-item"><strong>Andrea P.:</strong> Excelente poder continuar en mi tablet cuando llego a casa.</div>
+          </div>
+          <div class="comment-form">
+            <input type="text" id="trans-comment-input" placeholder="Comparte tu experiencia..." />
+            <button class="btn" onclick="addComment('trans')">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: PERSONAS QUE VAN A LA BIBLIOTECA
+         ========================================================= -->
+    <section id="screen-biblioteca" class="screen">
+      <div class="screen-title">
+        <h2>Servicios Presenciales en Biblioteca</h2>
+        <span class="badge">Segmento 3 · Visitantes Presenciales</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- PARTE INFERIOR IZQUIERDA: CONSULTAR ESPACIO + FILTRO DE SEDE + MAPA DE ESPACIOS -->
+        <div class="card">
+          <div class="card-header">
+            <span>🏛️ Consultar Espacio Disponible</span>
+          </div>
+
+          <label for="biblio-sede-select" style="font-size:0.88rem; font-weight:700; display:block; margin-bottom:6px;">
+            Selecciona la sede que deseas consultar:
+          </label>
+          <select id="biblio-sede-select" onchange="renderSpaces()">
+            <option value="central">Sede Central — Piso 1 y 2</option>
+            <option value="norte">Sede Norte — Sala de Lectura</option>
+            <option value="sur">Sede Sur — Salas Grupales</option>
+          </select>
+
+          <div class="space-grid" id="space-map"></div>
+
+          <div class="map-info-box" id="space-status-msg">
+            Haz clic en un espacio <strong>Disponible (verde)</strong> para seleccionarlo y generar tu prueba de consulta.
+          </div>
+        </div>
+
+        <!-- PARTE DERECHA: DISPONIBILIDAD DE LIBRO + PRUEBA DE CONSULTA -->
+        <div class="column-stack">
+          <div class="card">
+            <div class="card-header">
+              <span>🔎 Consultar Disponibilidad de Libro</span>
+            </div>
+            <p style="font-size: 0.88rem; margin-bottom: 10px;">Busca un libro para saber su estante y disponibilidad física:</p>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <input type="text" id="biblio-book-search" placeholder="Ej: Historia, Física, Novela..." />
+              <button class="btn btn-dark" onclick="checkBiblioBook()">Buscar</button>
+            </div>
+            <div class="map-info-box" id="biblio-book-result">
+              Ingresa un título para ubicar el pasillo y estante exacto.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span>🧾 Prueba de Consulta</span>
+              <small>Comprobante Digital</small>
+            </div>
+            <p style="font-size: 0.88rem;">Genera tu constancia para mostrarla en recepción al ingresar:</p>
+            <div class="ticket-box" id="ticket-content">
+              <strong>Estado:</strong> Sin reserva generada aún.<br>
+              <small>Selecciona un espacio en el mapa de la izquierda y presiona "Generar Prueba".</small>
+            </div>
+            <div style="margin-top: 12px; display:flex; gap:8px;">
+              <button class="btn btn-dark" onclick="generateTicket()">Generar Prueba de Consulta</button>
+              <button class="btn" onclick="showToast('Comprobante descargado en PDF (simulado)')">Descargar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================
+    // MENÚS SUPERIORES POR SEGMENTO (EN EL ORDEN SOLICITADO)
+    // =========================================
+    const menusBySegment = {
+      uni: [
+        { label: '☰ Menú', action: 'Abriendo Menú principal universitario' },
+        { label: '📘 Consultar ediciones', action: 'Mostrando ediciones académicas actualizadas' },
+        { label: '🕒 Horarios', action: 'Horarios: Lun-Sáb de 08:00 a 22:00' },
+        { label: '📩 Solicitar libro', action: 'Formulario rápido de solicitud de libro abierto' },
+        { label: '👤 Usuario', action: 'Perfil de Estudiante Universitario' }
+      ],
+      transporte: [
+        { label: '📚 Consultar catálogo', action: 'Catálogo offline listo para explorar' },
+        { label: '⏱️ Historial', action: 'Mostrando tu historial reciente de lectura' },
+        { label: '📱 Dispositivos', action: '3 dispositivos vinculados actualmente' },
+        { label: '👤 Usuario', action: 'Perfil de Lector en Transporte Público' }
+      ],
+      biblioteca: [
+        { label: '🏛️ Consulta sobre espacio', action: 'Mapa de espacios en tiempo real activo' },
+        { label: '✅ Disponibilidad', action: 'Buscador físico de libros en estantería' },
+        { label: '🧾 Prueba de consulta', action: 'Sección de comprobante digital lista' },
+        { label: '👤 Usuario', action: 'Perfil de Visitante Presencial' }
+      ]
+    };
+
+    // =========================================
+    // DATOS SIMULADOS DE LIBROS
+    // =========================================
+    const booksData = {
+      uni: [
+        { title: 'Algoritmos y Estructuras de Datos', author: 'M. Paredes', genre: 'Ingeniería', age: '+18', year: '2024', desc: 'Guía práctica con ejercicios de programación, complejidad y casos reales universitarios.' },
+        { title: 'Cálculo Diferencial e Integral', author: 'R. Mendoza', genre: 'Ciencias', age: '+18', year: '2022', desc: 'Explicación paso a paso con problemas aplicados a física e ingeniería.' },
+        { title: 'Historia Contemporánea', author: 'E. Valdivia', genre: 'Humanidades', age: '+16', year: '2020', desc: 'Análisis de los procesos sociales y políticos más relevantes del siglo XX.' },
+        { title: 'Literatura Latinoamericana', author: 'C. Rojas', genre: 'Literatura', age: '+16', year: '2024', desc: 'Antología comentada para cursos de humanidades y análisis literario.' }
+      ],
+      trans: [
+        { title: 'Crónicas del Metro', author: 'J. Salazar', genre: 'Cuentos', age: '+12', year: '2024', desc: 'Relatos breves de 10 minutos ambientados en viajes cotidianos por la ciudad.' },
+        { title: 'El Enigma del Vagón 4', author: 'L. Navarro', genre: 'Misterio', age: '+16', year: '2023', desc: 'Novela corta de suspenso ideal para leer en trayectos diarios sin conexión.' },
+        { title: 'Hábitos en 15 Minutos', author: 'S. Morales', genre: 'Desarrollo', age: '+16', year: '2024', desc: 'Consejos prácticos y directos para aprovechar mejor tu tiempo libre.' },
+        { title: 'Horizontes de Papel', author: 'V. Campos', genre: 'Novela', age: '+12', year: '2021', desc: 'Historia ligera y emotiva dividida en capítulos cortos de lectura ágil.' }
+      ]
+    };
+
+    // Espacios simulados por sede (Segmento 3)
+    const spacesBySede = {
+      central: [
+        { name: 'Mesa Individual A1', free: true },
+        { name: 'Mesa Individual A2', free: false },
+        { name: 'Sala Grupal 1', free: true },
+        { name: 'Zona PC #4', free: true },
+        { name: 'Cabina Silenciosa', free: false },
+        { name: 'Mesa Lectura B3', free: true }
+      ],
+      norte: [
+        { name: 'Mesa Norte 1', free: true },
+        { name: 'Mesa Norte 2', free: true },
+        { name: 'Sala Estudio N1', free: false },
+        { name: 'Zona PC #1', free: false },
+        { name: 'Mesa Silenciosa', free: true },
+        { name: 'Módulo Grupal', free: true }
+      ],
+      sur: [
+        { name: 'Sala Grupal S1', free: true },
+        { name: 'Sala Grupal S2', free: false },
+        { name: 'Mesa Lectura S3', free: true },
+        { name: 'Cubículo 1', free: true },
+        { name: 'Cubículo 2', free: true },
+        { name: 'Zona PC Sur', free: false }
+      ]
+    };
+
+    let selectedSpace = null;
+
+    // Cambiar entre los 3 segmentos
+    function switchSegment(segmentKey, btnElement) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + segmentKey).classList.add('active');
+
+      document.querySelectorAll('.segment-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      renderNav(segmentKey);
+      document.getElementById('dynamicNav').classList.remove('open');
+    }
+
+    // Renderizar menú superior según el segmento
+    function renderNav(segmentKey) {
+      const nav = document.getElementById('dynamicNav');
+      nav.innerHTML = menusBySegment[segmentKey]
+        .map(item => `<li><button onclick="showToast('${item.action}')">${item.label}</button></li>`)
+        .join('');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('dynamicNav').classList.toggle('open');
+    }
+
+    // Renderizar catálogo con filtros (Segmento 1 y 2)
+    function renderBooks(prefix) {
+      const search = document.getElementById(prefix + '-search').value.toLowerCase();
+      const genre = document.getElementById(prefix + '-genre').value;
+      const age = document.getElementById(prefix + '-age').value;
+      const year = document.getElementById(prefix + '-year').value;
+
+      const filtered = booksData[prefix].filter(b =>
+        (b.title.toLowerCase().includes(search) || b.author.toLowerCase().includes(search)) &&
+        (!genre || b.genre === genre) &&
+        (!age || b.age === age) &&
+        (!year || b.year === year)
+      );
+
+      document.getElementById(prefix + '-count').textContent = `${filtered.length} libro(s)`;
+      const container = document.getElementById(prefix + '-books');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="font-size:0.9rem; color:#555;">No se encontraron libros con esos filtros.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(b => `
+        <div class="book-item">
+          <div class="book-cover">
+            <span>📖</span>
+            <span>${b.genre}</span>
+          </div>
+          <div class="book-info">
+            <h4>${b.title}</h4>
+            <div class="book-meta">${b.author} · ${b.year} · Edad: ${b.age}</div>
+            <p class="book-desc">${b.desc}</p>
+            <button class="btn" onclick="showToast('Libro seleccionado: ${b.title}')">
+              ${prefix === 'uni' ? 'Ver edición / Solicitar' : 'Leer ahora'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Mapa de sedes (Segmento 1)
+    function selectSede(name, details, el) {
+      document.querySelectorAll('.map-pin').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('sede-info').innerHTML = `<strong>${name}:</strong> ${details}`;
+    }
+
+    // Disponibilidad rápida (Segmento 1)
+    function checkUniAvailability() {
+      const q = document.getElementById('uni-disp-input').value.trim();
+      const box = document.getElementById('uni-disp-result');
+      if (!q) {
+        box.innerHTML = 'Por favor escribe el nombre de un libro.';
+        return;
+      }
+      box.innerHTML = `<strong>"${q}"</strong>: Disponible (3 ejemplares en Sede Central, 1 en Sede Norte).`;
+    }
+
+    // Agregar comentarios (Segmento 1 y 2)
+    function addComment(prefix) {
+      const input = document.getElementById(prefix + '-comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const list = document.getElementById(prefix + '-comments');
+      list.innerHTML += `<div class="comment-item"><strong>Tú:</strong> ${text}</div>`;
+      input.value = '';
+      showToast('Comentario publicado');
+    }
+
+    // Mapa de espacios (Segmento 3)
+    function renderSpaces() {
+      const sede = document.getElementById('biblio-sede-select').value;
+      const grid = document.getElementById('space-map');
+      selectedSpace = null;
+
+      grid.innerHTML = spacesBySede[sede].map(sp => `
+        <div class="space-box ${sp.free ? 'space-free' : 'space-busy'}"
+             onclick="${sp.free ? `selectSpace('${sp.name}')` : `showToast('Ese espacio está ocupado')`}">
+          ${sp.name}<br>
+          <small>${sp.free ? 'Disponible' : 'Ocupado'}</small>
+        </div>
+      `).join('');
+    }
+
+    function selectSpace(name) {
+      selectedSpace = name;
+      const sedeText = document.getElementById('biblio-sede-select').selectedOptions[0].text;
+      document.getElementById('space-status-msg').innerHTML =
+        `Espacio seleccionado: <strong>${name}</strong> (${sedeText}). Ahora puedes generar tu prueba de consulta.`;
+      showToast(`Seleccionaste: ${name}`);
+    }
+
+    // Disponibilidad de libro en biblioteca (Segmento 3)
+    function checkBiblioBook() {
+      const q = document.getElementById('biblio-book-search').value.trim();
+      const box = document.getElementById('biblio-book-result');
+      if (!q) {
+        box.innerHTML = 'Escribe un título para buscar en estantería.';
+        return;
+      }
+      box.innerHTML = `<strong>"${q}"</strong>: Disponible en sala · Pasillo B, Estante 4 (Consulta presencial inmediata).`;
+    }
+
+    // Generar Prueba de Consulta (Segmento 3)
+    function generateTicket() {
+      const sedeText = document.getElementById('biblio-sede-select').selectedOptions[0].text;
+      const espacio = selectedSpace || 'Mesa Individual A1 (asignada automáticamente)';
+      const codigo = 'BR-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('ticket-content').innerHTML = `
+        <strong>Código de Prueba:</strong> ${codigo}<br>
+        <strong>Sede:</strong> ${sedeText}<br>
+        <strong>Espacio:</strong> ${espacio}<br>
+        <strong>Estado:</strong> ✅ Válido por 2 horas
+      `;
+      showToast('Prueba de consulta generada correctamente');
+    }
+
+    // Notificación flotante
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    // Inicializar aplicación
+    renderNav('uni');
+    renderBooks('uni');
+    renderBooks('trans');
+    renderSpaces();
+  </script>
+</body>
+</html>
